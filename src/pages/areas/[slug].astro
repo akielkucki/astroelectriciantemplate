@@ -1,0 +1,93 @@
+---
+// One page per town in site.json "area.groups" (unless area.townPages is false or the town has "page": false).
+// Add "homes" or "note" to a town there to give its page local detail.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import CallCtas from '../../components/CallCtas.astro';
+import RequestBand from '../../components/RequestBand.astro';
+import { site, url, comment } from '../../lib/site';
+import { ui } from '../../lib/ui';
+
+export function getStaticPaths() {
+  return site.area.towns.filter((t: any) => t.hasPage).map((item: any) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const { area, contact, business, hours, services } = site;
+const crumbs = [{ label: 'Service areas', href: 'areas/' }, { label: item.name }];
+---
+<Base
+  key="area"
+  title={`Electrician in ${item.name}, ${contact.state} | ${business.name}`}
+  description={`Generators, home battery backup, panel upgrades, EV chargers, and electrical repairs in ${item.name}, ${contact.state}. ${business.name} covers ${item.groupName}. Call ${contact.phoneDisplay}.`}
+  section="areas"
+  hasForm
+  crumbs={crumbs}
+  schema={['business', 'breadcrumb']}
+  item={item}
+>
+  <PageHead crumbs={crumbs} eyebrow={`Service area · ${item.groupName}`} title={`Electrician in ${item.name}, ${contact.state}.`} lead={item.intro}>
+    <CallCtas label={`Request service in ${item.name}`} />
+    <p class="eyebrow mt-4.5 text-mute-2">{hours.display} · Written price before work starts</p>
+  </PageHead>
+
+  <section class={ui.section} aria-labelledby="homes-title">
+    <div class="wrap grid items-start gap-x-[clamp(40px,6vw,88px)] gap-y-12 md:grid-cols-2">
+      <div>
+        <p class={ui.eyebrow}>Local homes</p>
+        <h2 class:list={[ui.h2, 'mt-4.5 mb-5']} id="homes-title">What we work on in {item.name}.</h2>
+        {item.homes ? (
+          <p class={ui.lead}>{item.homes}</p>
+        ) : (
+          <>
+            <p class={ui.lead}>{area.buildingTypes}</p>
+            <Fragment set:html={comment(`CLIENT: add a "homes" line for ${item.name} in site.json (housing stock, common electrical work). Only what the client confirms.`)} />
+          </>
+        )}
+        {item.note ? (
+          <p class="mt-4 text-[17px]">{item.note}</p>
+        ) : (
+          <Fragment set:html={comment(`CLIENT: optional "note" for ${item.name}: a real local detail, like a neighborhood the shop works in often.`)} />
+        )}
+      </div>
+      <div>
+        <p class={ui.eyebrow}>Nearby towns we also cover</p>
+        <ul class={ui.compactList}>
+          {item.nearby.map((t: any) => (
+            <li class={ui.compactRow}>
+              {t.hasPage
+                ? <a class={`${ui.compactText} col-span-2 no-underline hover:underline hover:underline-offset-4`} href={url(t.url)}>{t.name}</a>
+                : <span class={`${ui.compactText} col-span-2`}>{t.name}</span>}
+            </li>
+          ))}
+        </ul>
+        <p class="mt-5"><a class={ui.textLink} href={url('areas/')}>All service areas</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class:list={[ui.section, 'bg-paper-2']} aria-labelledby="svc-title">
+    <div class="wrap">
+      <div class={ui.sectionHead}>
+        <div>
+          <p class={ui.eyebrow}>Services in {item.name}</p>
+          <h2 class:list={[ui.h2, 'mt-4.5']} id="svc-title">What we do in {item.name}.</h2>
+        </div>
+        <p class={ui.lead}>Every job starts with a look at the panel and a written price.</p>
+      </div>
+      <ul class={ui.rowList}>
+        {services.map((s: any) => (
+          <li class={ui.row}>
+            <a class={ui.rowLink} href={url(s.url)}>
+              <span class={ui.rowIdx}>{s.num}</span>
+              <span class={ui.rowTitle}>{s.name}</span>
+              <span class={ui.rowDesc}>{s.short}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <RequestBand />
+</Base>

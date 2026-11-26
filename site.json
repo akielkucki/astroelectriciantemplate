@@ -1,0 +1,727 @@
+{
+  "demo": {
+    "enabled": true,
+    "label": "Demo site for DMY Electric. Photos are Pexels stock, and the town, hours, license, and sample jobs are placeholders to confirm."
+  },
+
+  "season": "auto",
+
+  "site": {
+    "url": "https://dmy-electric.alex-kielkucki.workers.dev",
+    "locale": "en_US",
+    "ogImage": "",
+    "credit": "Site by MainStreetLander"
+  },
+
+  "launchTodo": [
+    "Confirm where DMY Electric is based (contact.city, area.primaryTown, area.region) and the towns they actually serve (area.groups).",
+    "Confirm hours (hours.display, hours.schema) and whether texts reach the 267 number (contact.sms).",
+    "Confirm the brands they install (marquee.items, business.brands) and anything the FAQ promises."
+  ],
+
+  "business": {
+    "name": "DMY Electric",
+    "legalName": "DMY Electric",
+    "tagline": "Electrical repairs, upgrades, and backup power for homes in {{area.region}}.",
+    "yearFounded": "",
+    "license": "PA HIC #PA000000",
+    "licenseLabel": "PA home improvement registration",
+    "insured": true,
+    "permits": true,
+    "brands": "Generac, EcoFlow, and Anker"
+  },
+
+  "contact": {
+    "phone": "+12679883098",
+    "phoneDisplay": "(267) 988-3098",
+    "sms": "+12679883098",
+    "email": "",
+    "street": "",
+    "city": "Doylestown",
+    "state": "PA",
+    "stateName": "Pennsylvania",
+    "zip": "18901",
+    "responseNote": "We answer calls during business hours. Texts and form requests get a reply the same day."
+  },
+
+  "hours": {
+    "display": "Mon to Fri, 7 am to 5 pm",
+    "short": "Mon–Fri 7–5",
+    "schema": ["Mo-Fr 07:00-17:00"],
+    "allDay": false
+  },
+
+  "area": {
+    "primaryTown": "Doylestown",
+    "region": "Bucks and Montgomery County",
+    "summary": "Doylestown, Central and Lower Bucks County, and nearby Montgomery County",
+    "intro": "We cover the towns below. Not on the list? Call {{contact.phoneDisplay}}. If we can't get there, we will tell you who can.",
+    "buildingTypes": "Single-family homes, twins, older stone houses, townhomes, and small commercial spaces.",
+    "townPages": true,
+    "townIntro": "{{business.name}} handles electrical repairs, panel upgrades, EV chargers, and backup power in {town} and across {group}. Call {{contact.phoneDisplay}} or send the form, and you get a text back.",
+    "groups": [
+      {
+        "name": "Central Bucks",
+        "towns": [
+          {
+            "name": "Doylestown",
+            "homes": "Older stone houses and twins near the borough center, many still on 100-amp service, and newer single-family neighborhoods in the township where generators and EV chargers are common asks."
+          },
+          "Doylestown Township", "Buckingham", "Plumstead", "New Britain", "Chalfont", "Warrington", "Warwick", "Jamison"
+        ]
+      },
+      {
+        "name": "Lower and Middle Bucks",
+        "towns": [
+          {
+            "name": "Warminster",
+            "homes": "Mostly postwar single-family homes and twins. Plenty of them still have their original panels, which come up whenever someone adds a generator, a charger, or central air."
+          },
+          "Ivyland", "Northampton", "Richboro", "Holland",
+          {
+            "name": "Newtown",
+            "homes": "Older homes in the borough and larger houses in the developments around it, where whole-home standby generators make the most sense."
+          },
+          "Wrightstown"
+        ]
+      },
+      {
+        "name": "Montgomery County",
+        "towns": [
+          "Montgomeryville", "Horsham", "Hatboro", "North Wales",
+          {
+            "name": "Lansdale",
+            "homes": "Older twins and rowhomes near Main Street and single-family homes farther out. Older wiring and small panels are common in the borough."
+          },
+          "Colmar"
+        ]
+      }
+    ]
+  },
+
+  "nav": {
+    "services": {
+      "label": "Services",
+      "hub": "services/",
+      "ctaLabel": "Not sure which one?",
+      "ctaText": "Tell us what is happening or what you want to add. We will tell you what it takes and send a written quote.",
+      "ctaButton": "All services"
+    },
+    "areas": {
+      "label": "Areas",
+      "hub": "areas/",
+      "ctaLabel": "Not on the list?",
+      "ctaText": "Call {{contact.phoneDisplay}}. If we can't get to you, we will tell you who can.",
+      "ctaButton": "All service areas"
+    },
+    "resources": {
+      "label": "Resources",
+      "hub": "resources/",
+      "ctaLabel": "Homeowner guides",
+      "ctaText": "Short, plain answers to the questions we hear on service calls.",
+      "ctaButton": "All resources"
+    }
+  },
+
+  "areasPage": {
+    "h1": "Electricians serving {{area.primaryTown}} and the towns around it.",
+    "lead": "{{area.intro}}"
+  },
+
+  "seasonal": {
+    "winter": {
+      "hero": {
+        "h1": ["Keep the power on", "when winter storms hit."],
+        "support": "Licensed electricians for homes in {{area.region}}. Generac generators, EcoFlow and Anker home batteries, panel upgrades, and everyday repairs.",
+        "cta": "Get a written quote",
+        "topic": "Generator",
+        "reassure": "Licensed and insured · Written price before work starts"
+      },
+      "sms": {
+        "sample": {
+          "name": "Jordan",
+          "phone": "215-555-0134",
+          "issue": "Lost power twice this winter, want a quote on a generator. Warminster."
+        },
+        "autoReply": "This is {{business.name}}. We got your request and will text or call shortly. If anything is sparking or smells like burning, call {{contact.phoneDisplay}} now."
+      },
+      "closing": {
+        "title": "Ready before the next outage?",
+        "body": "Call {{contact.phoneDisplay}} for a generator or battery quote. If we miss you, leave your address and we will call back."
+      }
+    },
+    "summer": {
+      "hero": {
+        "h1": ["Keep the power on", "through storm season."],
+        "support": "Licensed electricians for homes in {{area.region}}. Generac generators, EcoFlow and Anker home batteries, panel upgrades, EV chargers, and everyday repairs.",
+        "cta": "Get a written quote",
+        "topic": "Generator",
+        "reassure": "Licensed and insured · Written price before work starts"
+      },
+      "sms": {
+        "sample": {
+          "name": "Jordan",
+          "phone": "215-555-0134",
+          "issue": "Breaker for the AC keeps tripping since the storm. Chalfont."
+        },
+        "autoReply": "This is {{business.name}}. We got your request and will text or call shortly. If anything is sparking or smells like burning, call {{contact.phoneDisplay}} now."
+      },
+      "closing": {
+        "title": "Ready before the next storm?",
+        "body": "Call {{contact.phoneDisplay}} for a generator or battery quote. If we miss you, leave your address and we will call back."
+      }
+    }
+  },
+
+  "form": {
+    "endpoint": "",
+    "title": "Request service in 30 seconds.",
+    "button": "Text me back",
+    "microcopy": "The owner gets a text instantly. You get an automatic text confirming we received this.",
+    "chips": ["Power out", "Breaker tripping", "Generator", "Battery backup", "Panel upgrade", "EV charger", "Something else"],
+    "issuePlaceholder": "Kitchen outlets stopped working and the breaker won't reset",
+    "showEmail": false,
+    "consentCheckbox": false,
+    "consentText": "By sending, you agree to get texts from {{business.name}} about this request. Msg and data rates may apply. Reply STOP to opt out.",
+    "smsProvider": "our text-message provider"
+  },
+
+  "sms": {
+    "label": "Sample texts. Fictional name and number.",
+    "ownerFrom": "Lead alert",
+    "ownerTemplate": "New lead: {name}, {phone}. \"{issue}\""
+  },
+
+  "servicesSection": {
+    "title": "Repairs when something fails. Upgrades when you plan ahead.",
+    "intro": "Backup power is what we are known for, and we handle the rest of the house too. Tap a service for the common jobs, or call {{contact.phoneDisplay}} if you are not sure what you need.",
+    "repair": {
+      "title": "When something stops working."
+    },
+    "install": {
+      "title": "When you are planning ahead.",
+      "cta": "Ask for a written quote",
+      "topic": ""
+    }
+  },
+
+  "servicesPage": {
+    "h1": "Electrical services in {{area.primaryTown}} and {{area.region}}.",
+    "lead": "Repairs and troubleshooting, backup power, and the upgrades that go with it: panels, EV chargers, lighting, and remodel wiring. You get a written price before any work starts."
+  },
+
+  "serviceGroups": [
+    {
+      "id": "repairs",
+      "name": "Repairs and safety",
+      "title": "When something stops working.",
+      "intro": "Dead circuits, tripping breakers, flickering lights, and older wiring that needs a second look."
+    },
+    {
+      "id": "backup",
+      "name": "Backup power",
+      "title": "Power that stays on when the grid goes down.",
+      "intro": "Standby generators, home batteries, portable generator hookups, and the yearly service that keeps them ready."
+    },
+    {
+      "id": "upgrades",
+      "name": "Upgrades and installs",
+      "title": "Panels, chargers, lighting, and wiring.",
+      "intro": "The capacity and circuits a modern house needs, installed to code with permits handled."
+    }
+  ],
+
+  "services": [
+    {
+      "id": "emergency",
+      "enabled": true,
+      "group": "repairs",
+      "path": "repair",
+      "urgent": true,
+      "name": "Emergency electrical repair",
+      "homeName": "Emergency repairs",
+      "short": "Part of the house is dead, an outlet is sparking or scorched, or something smells like burning.",
+      "body": "If something is sparking, hot to the touch, or smells like burning plastic, turn off that circuit at the panel and call. We ask a few questions on the phone, then send an electrician to find the cause. You get a written price before any repair starts.",
+      "common": ["Half the house lost power", "Scorched or sparking outlet", "Main breaker tripped and won't reset"],
+      "signs": [
+        "Lights or outlets dead on part of the house, not all of it",
+        "A burning smell near an outlet, switch, or the panel",
+        "Outlets or cover plates warm to the touch",
+        "Buzzing or crackling from the panel. Stay away from it and call."
+      ],
+      "faq": [
+        {
+          "q": "Do you take emergency calls after hours?",
+          "a": "Emergency calls come first during business hours, {{hours.display}}. After hours, leave your address and a callback number and we will call you back first thing. If you see fire or smoke, call 911."
+        },
+        {
+          "q": "What should I check before I call?",
+          "a": "Look at the panel for a tripped breaker, and press the test and reset buttons on any GFCI outlets in kitchens, baths, garages, and outside. If only part of the house is out and the breakers look fine, call your utility too. Our power-out checklist walks through it."
+        }
+      ],
+      "topic": "Power out",
+      "photo": { "pexels": 10871737, "alt": "Electrician in a hard hat and gloves checking a breaker", "need": "An electrician working at a real customer's panel." }
+    },
+    {
+      "id": "troubleshooting",
+      "enabled": true,
+      "group": "repairs",
+      "path": "repair",
+      "name": "Breakers, outlets, and flickering lights",
+      "homeName": "Troubleshooting",
+      "short": "Breakers that keep tripping, dead outlets, lights that flicker or dim, and GFCIs that won't reset.",
+      "body": "Most electrical problems in a house start as an annoyance: a breaker that trips when the microwave runs, an outlet that quit, lights that dim when the AC kicks on. We trace the cause instead of swapping parts, and tell you plainly what it takes to fix it.",
+      "common": ["Breaker trips every few days", "Dead outlets on one wall", "Lights flicker when appliances start"],
+      "signs": [
+        "The same breaker trips again and again",
+        "Lights dim or flicker when something big turns on",
+        "Outlets that work some days and not others",
+        "Two-prong outlets with no ground in an older house"
+      ],
+      "faq": [
+        {
+          "q": "Why does my breaker keep tripping?",
+          "a": "Usually too much load on one circuit, like a space heater and a hair dryer together. It can also be a failing appliance, a loose connection, or a short. If it trips with nothing plugged in, call."
+        },
+        {
+          "q": "Is flickering a problem?",
+          "a": "A bulb that flickers alone is usually the bulb or the dimmer. Lights across the house that flicker or dim can mean a loose connection in the panel or at the service, and that should be checked."
+        }
+      ],
+      "topic": "Breaker tripping",
+      "photo": { "pexels": 5691589, "alt": "Electrician installing a new wall outlet with a screwdriver", "need": "Outlet or switch work on a real job." }
+    },
+    {
+      "id": "inspections",
+      "enabled": true,
+      "group": "repairs",
+      "path": "repair",
+      "name": "Safety inspections and older homes",
+      "homeName": "Safety inspections",
+      "short": "A second look at older wiring, recalled panels, and anything a home inspector flagged.",
+      "body": "Older houses around here have a little of everything: knob-and-tube, ungrounded outlets, panels with a bad reputation, and decades of add-ons. We inspect what is there, tell you what is a real hazard and what can wait, and price the fixes in writing.",
+      "common": ["Home inspector flagged the panel", "Knob-and-tube wiring", "Federal Pacific or Zinsco panel"],
+      "signsTitle": "When an inspection makes sense",
+      "signs": [
+        "You are buying or just bought an older house",
+        "A home inspection report lists electrical items",
+        "The panel is Federal Pacific, Zinsco, or a fuse box",
+        "Insurance asked about the wiring"
+      ],
+      "faq": [
+        {
+          "q": "Do I have to replace knob-and-tube wiring?",
+          "a": "Not always all at once. Wiring in good shape and left alone can be safe, but insulation buried around it, splices added later, and no ground are common problems. We look at it and tell you what should go first."
+        },
+        {
+          "q": "Is a Federal Pacific panel dangerous?",
+          "a": "Many electricians recommend replacing them because some of their breakers have a history of not tripping when they should. We can inspect yours and price a replacement."
+        }
+      ],
+      "topic": "Something else",
+      "photo": { "pexels": 5767595, "alt": "Open electrical panel with breakers and wiring", "need": "A real panel you inspected or replaced, cover off." }
+    },
+    {
+      "id": "generators",
+      "enabled": true,
+      "group": "backup",
+      "path": "install",
+      "name": "Generac standby generators",
+      "homeName": "Standby generators",
+      "short": "Whole-home and essential-circuit Generac generators with an automatic transfer switch.",
+      "body": "A standby generator sits outside on a pad, runs on natural gas or propane, and starts on its own seconds after the power goes out. We size it to what you want to run, set the pad, run the gas and electrical with the right permits, and test it under load before we leave.",
+      "common": ["Whole-home standby generator", "Essential circuits only", "Replacing an old generator"],
+      "signsTitle": "Good fits for a standby generator",
+      "signs": [
+        "You lose power a few times a year",
+        "Someone at home relies on medical equipment",
+        "You have a sump pump, well pump, or freezer you cannot lose",
+        "You work from home"
+      ],
+      "faq": [
+        {
+          "q": "How big a generator do I need?",
+          "a": "It depends on what you want running: the whole house, or the essentials like heat, the fridge, the sump pump, and some lights. We look at your panel and big appliances and size it from there, not from square footage alone."
+        },
+        {
+          "q": "How long does an install take?",
+          "a": "Most installs are one or two days on site once the permit is approved. The gas side may need the utility or a plumber, and we schedule around that."
+        }
+      ],
+      "topic": "Generator",
+      "photo": { "pexels": 11663449, "alt": "House with its lights on at night", "need": "A finished Generac install beside the house, or the transfer switch next to the panel." }
+    },
+    {
+      "id": "battery-backup",
+      "enabled": true,
+      "group": "backup",
+      "path": "install",
+      "name": "Home battery backup",
+      "homeName": "Home battery backup",
+      "short": "Quiet, fuel-free backup for the circuits that matter, with room to add solar later.",
+      "body": "Home battery systems like EcoFlow and Anker SOLIX switch over in a fraction of a second, run silently indoors or in the garage, and need no fuel. We wire them into a transfer panel so the essentials keep running, and size the battery to how long you want to ride out an outage.",
+      "common": ["EcoFlow DELTA Pro with a transfer panel", "Anker SOLIX home backup", "Battery plus a portable generator for long outages"],
+      "signsTitle": "Good fits for a home battery",
+      "signs": [
+        "Outages are usually a few hours, not a few days",
+        "You want silent backup with no gas line or fuel",
+        "You have solar or plan to add it",
+        "You live in a townhome where a generator will not fit"
+      ],
+      "faq": [
+        {
+          "q": "How long will a battery run my house?",
+          "a": "It depends on the battery size and what is running. A fridge, lights, internet, and a gas furnace blower can run for many hours. Central air or an electric range will drain it fast, so we set up the circuits to match."
+        },
+        {
+          "q": "Generator or battery?",
+          "a": "Generators run the whole house for days on gas. Batteries are silent and need no fuel, but last hours unless they can recharge from solar or a generator. Some homes use both. We quote what fits."
+        }
+      ],
+      "topic": "Battery backup",
+      "photo": { "pexels": 37929911, "alt": "Home battery and inverter system installed on a garage wall", "need": "A finished EcoFlow or Anker install with the transfer panel." }
+    },
+    {
+      "id": "generator-hookups",
+      "enabled": true,
+      "group": "backup",
+      "path": "install",
+      "home": false,
+      "name": "Portable generator hookups",
+      "homeName": "Portable generator hookups",
+      "short": "An outdoor inlet and a panel interlock, so a portable generator powers the house safely.",
+      "body": "If you already own a portable generator, an inlet box outside and an interlock on the panel let it power your circuits without extension cords through a window, and without back-feeding the utility lines. It is the lowest-cost way to keep the essentials running.",
+      "common": ["Inlet box and interlock kit", "Manual transfer switch", "Sizing a portable generator"],
+      "signsTitle": "Good fits for a hookup",
+      "signs": [
+        "You already own a portable generator",
+        "You are running extension cords during outages",
+        "You want backup for a few circuits on a budget",
+        "Outages are rare but long when they happen"
+      ],
+      "faq": [
+        {
+          "q": "Can I just plug my generator into an outlet?",
+          "a": "No. A back-fed outlet can energize the utility lines and injure a line worker, and it can damage your wiring. An inlet with an interlock or transfer switch is the safe way to do it."
+        },
+        {
+          "q": "What size portable generator do I need?",
+          "a": "For a fridge, furnace blower, sump pump, and some lights, many homes do fine with 5,000 to 7,500 watts. We can check what you want to run before you buy."
+        }
+      ],
+      "topic": "Generator",
+      "photo": { "pexels": 32713414, "alt": "Man starting a portable generator outdoors", "need": "An inlet box on the outside wall, or the interlock on a panel." }
+    },
+    {
+      "id": "maintenance",
+      "enabled": true,
+      "group": "backup",
+      "path": "install",
+      "home": false,
+      "name": "Generator maintenance plan",
+      "homeName": "Generator maintenance",
+      "short": "One visit a year: oil, filters, battery, and a load test, with a written report.",
+      "body": "A standby generator can sit for months, then has to start on the worst night of the year. Once a year we change the oil and filters, test the battery, check the transfer switch, and run it under load, then leave you a written report.",
+      "common": ["Yearly Generac service", "Battery replacement", "Error code on the controller"],
+      "signsTitle": "What each visit covers",
+      "signs": [
+        "Oil, oil filter, air filter, and spark plugs",
+        "Battery tested and terminals cleaned",
+        "Transfer switch and weekly exercise checked",
+        "A written report you keep"
+      ],
+      "faq": [
+        {
+          "q": "How often should a generator be serviced?",
+          "a": "Once a year for most homes, or after long run times. Generac also lists service intervals by hours run, so a long outage can call for an extra visit."
+        },
+        {
+          "q": "Do you service generators you did not install?",
+          "a": "Yes. We service Generac standby generators no matter who put them in."
+        }
+      ],
+      "topic": "Generator",
+      "photo": { "pexels": 18816918, "alt": "Two technicians servicing a red generator outdoors", "need": "A tech servicing a standby generator with the cover open." }
+    },
+    {
+      "id": "panel-upgrades",
+      "enabled": true,
+      "group": "upgrades",
+      "path": "install",
+      "name": "Panel and service upgrades",
+      "homeName": "Panel upgrades",
+      "short": "100 to 200 amp upgrades, panel replacements, subpanels, and whole-home surge protection.",
+      "body": "Generators, EV chargers, heat pumps, and new kitchens all need capacity an older panel may not have. We do a load calculation, replace or upgrade the panel and service, coordinate the utility shutoff and inspection, and add whole-home surge protection while it is open.",
+      "common": ["100 to 200 amp service upgrade", "Full panel with no open slots", "Subpanel for a garage or addition"],
+      "signsTitle": "Signs it may be time",
+      "signs": [
+        "No open slots, or tandem breakers everywhere",
+        "Breakers trip when big appliances run together",
+        "You are adding a generator, EV charger, or heat pump",
+        "The panel is a fuse box, Federal Pacific, or Zinsco"
+      ],
+      "faq": [
+        {
+          "q": "How long is the power off for a panel upgrade?",
+          "a": "Usually most of one day. We schedule the utility disconnect, do the swap, and get the inspection so power can be restored the same day when possible."
+        },
+        {
+          "q": "Do I need 200 amps?",
+          "a": "Not always. A load calculation tells us what the house actually uses. Many homes need 200 amps once they add an EV charger or electric heat, and some can stay at 100 with the right equipment."
+        }
+      ],
+      "topic": "Panel upgrade",
+      "photo": { "pexels": 27928762, "alt": "Electrician using a drill on a breaker panel", "need": "A new panel you installed, cover off and labeled." }
+    },
+    {
+      "id": "ev-chargers",
+      "enabled": true,
+      "group": "upgrades",
+      "path": "install",
+      "name": "EV charger installation",
+      "homeName": "EV chargers",
+      "short": "Level 2 chargers in garages and driveways, with a load check first.",
+      "body": "A Level 2 charger adds 20 to 40 miles of range per hour. We check your panel capacity first, run the circuit to the garage or driveway, and install the charger you choose, or a 240-volt outlet if you prefer a plug-in unit.",
+      "common": ["Hardwired Level 2 charger", "NEMA 14-50 outlet in the garage", "Charger on a detached garage"],
+      "signsTitle": "Before you buy a charger",
+      "signs": [
+        "Know where you park and where the panel is",
+        "Check the charger's amp rating against your panel",
+        "Ask your utility about EV charging rates",
+        "Look for rebates before you buy"
+      ],
+      "faq": [
+        {
+          "q": "Do I need a panel upgrade for an EV charger?",
+          "a": "Not always. Many homes with 200-amp service can add one. We do a load calculation first, and some chargers can be set to a lower current or paired with a load manager to avoid an upgrade."
+        },
+        {
+          "q": "Hardwired or plug-in?",
+          "a": "Hardwired chargers can deliver more current and avoid wear on an outlet. A 240-volt outlet is flexible if you might change chargers. We install either."
+        }
+      ],
+      "topic": "EV charger",
+      "photo": { "pexels": 27355836, "alt": "Woman plugging an electric car into a wall charger at home", "need": "A charger you installed on a garage wall, with the car if possible." }
+    },
+    {
+      "id": "lighting",
+      "enabled": true,
+      "group": "upgrades",
+      "path": "install",
+      "home": false,
+      "name": "Lighting and ceiling fans",
+      "homeName": "Lighting",
+      "short": "Recessed lights, fixtures, ceiling fans, dimmers, and outdoor lighting.",
+      "body": "We add recessed lights to rooms that only had a lamp, hang fixtures and fans on boxes rated for them, set up dimmers that do not buzz, and light up driveways, porches, and yards.",
+      "common": ["Recessed lights in a living room", "Ceiling fan where a light was", "Outdoor and motion lighting"],
+      "signsTitle": "Common lighting jobs",
+      "signs": [
+        "Rooms with no overhead light",
+        "Fans that wobble or hum",
+        "LED bulbs that flicker on a dimmer",
+        "Dark driveways, steps, or side yards"
+      ],
+      "faq": [
+        {
+          "q": "Can you put a ceiling fan where a light is?",
+          "a": "Usually. The box has to be rated for a fan, and we replace it if it is not. A separate switch for the fan and light may need a new wire."
+        },
+        {
+          "q": "Why do my LED lights flicker?",
+          "a": "Most often an older dimmer that was made for incandescent bulbs. An LED-rated dimmer usually fixes it."
+        }
+      ],
+      "topic": "Something else",
+      "photo": { "pexels": 7641361, "alt": "Man installing a pendant light fixture in a living room", "need": "A lighting job you finished, lights on." }
+    },
+    {
+      "id": "wiring",
+      "enabled": true,
+      "group": "upgrades",
+      "path": "install",
+      "home": false,
+      "name": "Wiring for renovations and additions",
+      "homeName": "Remodel wiring",
+      "short": "Kitchens, baths, basements, and additions wired to code, permit to final inspection.",
+      "body": "Kitchens need dedicated circuits, baths need GFCI protection, and finished basements need a plan before the drywall goes up. We work with your contractor or directly with you, pull the permit, and get the rough and final inspections done.",
+      "common": ["Kitchen remodel circuits", "Finished basement", "Addition or garage subpanel"],
+      "signsTitle": "Common remodel work",
+      "signs": [
+        "New kitchen with more appliances",
+        "Basement being finished",
+        "An addition or a converted garage",
+        "Old wiring found when walls are open"
+      ],
+      "faq": [
+        {
+          "q": "Do you work with general contractors?",
+          "a": "Yes. We work as the electrical sub on remodels, or directly with homeowners on smaller projects."
+        },
+        {
+          "q": "Who pulls the electrical permit?",
+          "a": "We do, and we schedule the rough-in and final inspections."
+        }
+      ],
+      "topic": "Something else",
+      "photo": { "pexels": 3615735, "alt": "Electrical boxes and wiring roughed in on a wall during a renovation", "need": "Rough-in wiring on a real remodel, before drywall." }
+    }
+  ],
+
+  "steps": [
+    { "title": "Call, text, or send the form.", "body": "Whichever is easier. The form takes about 30 seconds." },
+    { "title": "You get an automatic confirmation text.", "body": "It arrives in a few seconds, so you know the request went through and the owner has it." },
+    { "title": "We look at the job and quote in writing.", "body": "Repairs start with a diagnosis. For generators, batteries, and panels, we check your panel and what you want to run, then send a written quote." },
+    { "title": "We do the work, permits included.", "body": "We pull the permit when the job needs one, schedule the inspection, and clean up before we leave." }
+  ],
+
+  "reviews": {
+    "_note": "Real numbers from the client's Google profile. Add the listing URL so the rating can link there and go into schema. Anything marked \"sample\": true only renders while demo.enabled is true.",
+    "google": { "rating": "5.0", "count": "18", "url": "" },
+    "items": []
+  },
+
+  "marquee": {
+    "label": "Equipment we install",
+    "items": ["Generac", "EcoFlow", "Anker SOLIX", "Square D", "Eaton", "Siemens", "Leviton", "Lutron", "ChargePoint", "Tesla Wall Connector", "Emporia", "Reliance Controls"]
+  },
+
+  "about": {
+    "lead": "{{business.name}} is an electrical contractor serving {{area.region}}. We fix what stops working, upgrade panels and wiring, and install backup power: Generac standby generators and EcoFlow and Anker home batteries that keep the heat, fridge, and sump pump running when the grid goes down.",
+    "small": "Written quotes on every install. Call {{contact.phoneDisplay}}, {{hours.display}}. Texts go to the same number.",
+    "links": [
+      { "label": "Get a quote", "href": "#request" },
+      { "label": "Standby generators", "href": "services/generators/" },
+      { "label": "Home battery backup", "href": "services/battery-backup/" },
+      { "label": "Every town we cover", "href": "areas/" }
+    ]
+  },
+
+  "projectsSection": {
+    "title": "Three recent jobs.",
+    "intro": "The kind of work we do around {{area.primaryTown}}. Each one started with a phone call or the form."
+  },
+
+  "projects": [
+    {
+      "sample": true,
+      "service": "panel-upgrades",
+      "town": "Warminster",
+      "tag": "Panel upgrade",
+      "title": "200-amp upgrade in a 1950s rancher",
+      "summary": "The original 100-amp panel was full and double-tapped. We upgraded to 200-amp service with room for a future generator and EV charger, added whole-home surge protection, and had the inspection signed off the same day.",
+      "facts": [
+        { "k": "Service", "v": "100 A to 200 A" },
+        { "k": "Scope", "v": "Panel, meter base, surge protection" },
+        { "k": "On site", "v": "1 day" }
+      ],
+      "photo": { "pexels": 32497160, "alt": "Electrician working inside an open residential breaker panel", "need": "The finished panel, cover off and labeled." }
+    },
+    {
+      "sample": true,
+      "service": "ev-chargers",
+      "town": "Doylestown",
+      "tag": "EV charger",
+      "title": "Level 2 charger for a two-car garage",
+      "summary": "A load calculation showed the existing panel could carry it. We ran a 60-amp circuit to the garage and hardwired a 48-amp charger beside the door.",
+      "facts": [
+        { "k": "Charger", "v": "48 A hardwired" },
+        { "k": "On site", "v": "1 day" }
+      ],
+      "photo": { "pexels": 27355824, "alt": "Electric car charging from a wall-mounted home charger", "need": "The charger on the wall, with the car plugged in." }
+    },
+    {
+      "sample": true,
+      "service": "generator-hookups",
+      "town": "Chalfont",
+      "tag": "Generator hookup",
+      "title": "Inlet and interlock for a portable generator",
+      "summary": "The owners were running extension cords through a window every outage. Now the generator plugs into an outdoor inlet and runs the furnace, fridge, sump pump, and lights from the panel.",
+      "facts": [
+        { "k": "Scope", "v": "Inlet box, interlock, cord" },
+        { "k": "On site", "v": "Half a day" }
+      ],
+      "photo": { "pexels": 32713414, "alt": "Homeowner starting a portable generator outdoors", "need": "The inlet box on the outside wall, or the generator plugged in." }
+    }
+  ],
+
+  "plan": {
+    "title": "Generator maintenance, once a year.",
+    "intro": "A standby generator sits for months, then has to start on the worst night of the year. One visit a year keeps it ready.",
+    "includes": [
+      "Oil, oil filter, air filter, and spark plugs changed",
+      "Battery tested and terminals cleaned",
+      "Transfer switch and weekly exercise cycle checked",
+      "Controller error log reviewed, with a written report"
+    ],
+    "priorityScheduling": false,
+    "price": "",
+    "priceUnit": "per year",
+    "priceFallback": "Ask us for this year's rate.",
+    "cta": "Ask about the plan",
+    "topic": "Generator"
+  },
+
+  "faq": [
+    {
+      "q": "Do you handle emergency calls?",
+      "a": "Yes. Emergency calls come first during business hours, {{hours.display}}. Call {{contact.phoneDisplay}} so we can ask a few quick questions and get someone moving. If you see fire or smoke, call 911."
+    },
+    {
+      "q": "What areas do you cover?",
+      "a": "{{area.summary}}. The full list is in the Where we work section on this page. Not sure about your street? Call {{contact.phoneDisplay}}."
+    },
+    {
+      "q": "Should I get a generator or a home battery?",
+      "a": "It depends on what you want to run and for how long. A Generac standby generator runs the whole house for days on natural gas or propane. An EcoFlow or Anker battery runs silently with no fuel and covers the essentials for hours, longer with solar. We look at your panel and what matters most, then quote both if both make sense."
+    },
+    {
+      "q": "Do I need a panel upgrade for an EV charger?",
+      "a": "Not always. Many homes with 200-amp service can add a Level 2 charger. We do a load calculation first, and some chargers can be set to a lower current to avoid an upgrade."
+    },
+    {
+      "q": "What happens after I submit the form?",
+      "a": "The owner gets a text with your name, number, and what is going on. You get an automatic text confirming we received it. Then we call or text you back to set a time."
+    },
+    {
+      "q": "Do I get a price before work starts?",
+      "a": "Yes. We diagnose first and give you the price in writing. Nothing gets done until you say yes."
+    },
+    {
+      "q": "Do you pull permits?",
+      "a": "Yes, whenever the job requires one. We pull the permit, schedule the inspection, and meet the inspector."
+    },
+    {
+      "q": "Are you licensed and insured?",
+      "a": "Yes. Our {{business.licenseLabel}} is {{business.license}}, and we carry liability insurance. Ask and we will email proof."
+    }
+  ],
+
+  "photos": {
+    "hero": {
+      "pexels": 34054464,
+      "width": 1200,
+      "height": 1500,
+      "alt": "Electrician testing connections in an open panel with a multimeter",
+      "need": "The best real job photo the client has. Tall framing works best: a generator install, a finished panel, or the van on a local street."
+    },
+    "steps": {
+      "pexels": 32391477,
+      "width": 1200,
+      "height": 1500,
+      "alt": "Electrician on a ladder installing a ceiling light",
+      "need": "An electrician working on a real job. Faces only with permission."
+    },
+    "services": {
+      "pexels": 20500461,
+      "width": 1500,
+      "height": 1000,
+      "alt": "Electrician on a ladder pulling cable for new wiring",
+      "need": "The company van, side view with the name visible, or a crew on a job."
+    }
+  },
+
+  "legal": {
+    "updated": "November 23, 2026",
+    "retention": "We keep request records for up to three years so we have a service history for your address. Ask and we will delete yours sooner, unless we need it for an open job or a legal reason."
+  }
+}

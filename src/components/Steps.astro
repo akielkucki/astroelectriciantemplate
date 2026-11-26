@@ -1,0 +1,21 @@
+---
+// Numbered steps list (How it works, and the request band on inner pages). Data: site.json steps.
+import { site } from '../lib/site';
+import { pad } from '../lib/prepare';
+
+interface Props {
+  class?: string;
+}
+
+const { class: cls = '' } = Astro.props;
+const { steps } = site;
+---
+<ol class:list={['list-none border-t border-ink/25', cls]}>
+  {steps.map((s: any, i: number) => (
+    <li class="grid grid-cols-[56px_minmax(0,1fr)] gap-x-3 gap-y-1 border-b border-ink/10 py-5.5">
+      <span class="row-span-2 pt-0.5"><span class="eyebrow grid size-8 place-items-center rounded-full bg-volt text-[12px] font-semibold tracking-normal text-ink">{pad(i + 1)}</span></span>
+      <span class="text-[21px] font-bold leading-tight tracking-[-0.02em]">{s.title}</span>
+      <span class="text-mute-2">{s.body}</span>
+    </li>
+  ))}
+</ol>

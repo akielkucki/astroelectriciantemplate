@@ -1,0 +1,31 @@
+---
+// The top block of every inner page: breadcrumbs, eyebrow, H1, lead, optional photo, and a slot for buttons.
+import Crumbs from './Crumbs.astro';
+import Photo from './Photo.astro';
+import type { Crumb } from '../lib/site';
+import { ui } from '../lib/ui';
+
+interface Props {
+  crumbs?: Crumb[];
+  eyebrow: string;
+  /** Small number shown before the eyebrow, like "03". */
+  idx?: string;
+  title: string;
+  lead?: string;
+  photo?: Record<string, any> | null;
+}
+
+const { crumbs = [], eyebrow, idx, title, lead, photo } = Astro.props;
+---
+<section class="border-b border-ink/10 pt-[clamp(40px,6vw,88px)] pb-[clamp(40px,5vw,72px)]" aria-labelledby="page-title">
+  <div class:list={['wrap', photo && 'grid items-end gap-x-[clamp(40px,6vw,88px)] gap-y-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)]']}>
+    <div>
+      <Crumbs items={crumbs} />
+      <p class={ui.eyebrow}>{idx && <span class={ui.idx}>{idx}</span>}{eyebrow}</p>
+      <h1 class:list={[ui.h1, 'mt-4.5 mb-5']} id="page-title">{title}</h1>
+      {lead && <p class:list={[ui.lead, 'max-w-[44em]']}>{lead}</p>}
+      <slot />
+    </div>
+    {photo && <Photo photo={photo} class="aspect-3/2 rounded-xl" sizes="(min-width: 768px) 45vw, 100vw" eager />}
+  </div>
+</section>

@@ -1,0 +1,86 @@
+---
+// The 3-field request form. Copy, chips, and the endpoint come from site.json "form".
+// Validation, the demo send, ?form-error, ?topic=, and the live SMS preview are in src/scripts/site.js.
+// Hooks for the script are data attributes: data-form-card, data-field, data-field-error, data-form-head.
+import IconPhone from './icons/IconPhone.astro';
+import { site, url, comment } from '../lib/site';
+import { btn, ui } from '../lib/ui';
+
+const { form, contact } = site;
+
+const field =
+  'relative border-b border-ink/25 pt-4.5 pb-3.5 transition-colors focus-within:border-sky data-invalid:border-b-2 data-invalid:border-error data-invalid:pb-[13px]';
+const label = 'eyebrow mb-2.5 block tracking-[0.1em] text-mute-2';
+const input =
+  'block w-full border-0 bg-transparent p-0 text-[20px] font-medium leading-[1.35] tracking-[-0.01em] text-ink outline-none placeholder:text-mute max-sm:text-[17px]';
+const error = 'mt-2 text-sm font-semibold text-error';
+const alert = 'mt-5 rounded-md border border-error bg-white px-4 py-3.5 text-[15px] font-semibold text-error [&_a]:font-bold';
+const fine = 'text-mute-2 underline underline-offset-2';
+---
+<div class="rounded-2xl border border-ink/10 bg-white p-[clamp(22px,3vw,36px)] shadow-[0_1px_2px_rgb(11_18_32/0.04)]" data-form-card>
+  <div data-form-head>
+    <p class={ui.eyebrow}>Request form</p>
+    <h2 class="mt-3 mb-1.5 text-[clamp(26px,2.6vw,34px)] font-extrabold leading-[1.08] tracking-[-0.035em] text-balance" id="request-title">{form.title}</h2>
+  </div>
+  <Fragment set:html={comment('CLIENT: set form.endpoint in site.json to the live SMS + Google Sheet endpoint. Empty means demo mode: nothing is sent.')} />
+  <form data-lead-form data-endpoint={form.endpoint} method="post" action={form.endpoint || '#request'} novalidate aria-labelledby="request-title">
+    <div class={field} data-field>
+      <label class={label} for="f-name">Name</label>
+      <input class={input} id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+      <p class={error} id="f-name-err" data-field-error hidden></p>
+    </div>
+    <div class={field} data-field>
+      <label class={label} for="f-phone">Mobile phone</label>
+      <input class={input} id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="f-phone-err">
+      <p class={error} id="f-phone-err" data-field-error hidden></p>
+    </div>
+    {form.showEmail && (
+      <div class={field} data-field>
+        <label class={label} for="f-email">Email <span class="normal-case tracking-normal">(optional)</span></label>
+        <input class={input} id="f-email" name="email" type="email" autocomplete="email">
+      </div>
+    )}
+    <div class={field} data-field>
+      <label class={label} for="f-issue">What's going on</label>
+      <fieldset class="m-0 mb-3.5 flex min-w-0 flex-wrap gap-2 border-0 p-0">
+        <legend class="sr-only">Pick the closest match (optional)</legend>
+        {form.chips.map((chip: string) => (
+          <label class="relative inline-flex">
+            <input class="peer absolute inset-0 m-0 cursor-pointer opacity-0" type="radio" name="topic" value={chip}>
+            <span class="inline-flex min-h-11 select-none items-center rounded-lg border border-ink/20 bg-paper-2 px-3.5 text-[15px] font-medium transition-colors peer-hover:border-ink/50 peer-checked:border-ink peer-checked:bg-ink peer-checked:font-semibold peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sky">{chip}</span>
+          </label>
+        ))}
+      </fieldset>
+      <textarea class={`${input} min-h-[2.7em] resize-y`} id="f-issue" name="issue" rows="2" required aria-describedby="f-issue-err" placeholder={form.issuePlaceholder}></textarea>
+      <p class={error} id="f-issue-err" data-field-error hidden></p>
+    </div>
+    <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+      <label for="f-website">Leave this empty</label>
+      <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    {form.consentCheckbox && (
+      <div data-field>
+        <label class="mt-4.5 flex items-start gap-3 text-sm text-mute-2">
+          <input class="mt-px size-5 shrink-0 accent-sky-ink" type="checkbox" name="consent" required aria-describedby="f-consent-err">
+          <span>{form.consentText} See our <a class={fine} href={url('privacy/')}>Privacy policy</a> and <a class={fine} href={url('terms/')}>Terms</a>.</span>
+        </label>
+        <p class={error} id="f-consent-err" data-field-error hidden></p>
+      </div>
+    )}
+    <div role="alert" data-form-alert>
+      <p class={alert} data-alert="invalid" hidden>A few fields need a fix. Or call <a href={contact.phoneHref}>{contact.phoneDisplay}</a>.</p>
+      <p class={alert} data-alert="failed" hidden>We could not send that. Call <a href={contact.phoneHref}>{contact.phoneDisplay}</a> or try again.</p>
+    </div>
+    <button class={btn('primary', 'lg', 'mt-5.5 w-full')} type="submit" data-submit>{form.button}</button>
+    <p class="mt-3.5 text-sm text-mute-2">{form.microcopy}</p>
+    {!form.consentCheckbox && (
+      <p class="mt-2 text-[12.5px] leading-normal text-mute">{form.consentText} <a class={fine} href={url('privacy/')}>Privacy policy</a> and <a class={fine} href={url('terms/')}>Terms</a>.</p>
+    )}
+  </form>
+  <div class="focus:outline-none" data-form-success tabindex="-1" aria-live="polite" hidden>
+    <p class={ui.eyebrow}>Request sent</p>
+    <h3 class="mt-3 mb-2.5 text-[clamp(30px,3vw,40px)] font-extrabold leading-[1.04] tracking-[-0.04em]">We got it.</h3>
+    <p class="text-[17px] text-mute-2">A confirmation text is on its way to <strong class="text-ink" data-success-phone>your phone</strong>. If anything is sparking or smells like burning, call <a class="font-bold text-ink" href={contact.phoneHref}>{contact.phoneDisplay}</a> now.</p>
+    <a class={btn('primary', 'lg', 'mt-5.5')} href={contact.phoneHref}><IconPhone />Call {contact.phoneDisplay}</a>
+  </div>
+</div>

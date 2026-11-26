@@ -1,0 +1,91 @@
+/* Electrician lead site. Tailwind v4: theme tokens here, everything else is utility classes in the markup.
+   Shared class strings (buttons, headings, section spacing) live in src/lib/ui.ts. */
+@import "tailwindcss";
+
+@theme {
+  /* Fonts load in src/layouts/Base.astro (Satoshi from Fontshare, JetBrains Mono from Google Fonts). */
+  --font-sans: "Satoshi", "Satoshi-Variable", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Brand, taken from the DMY Electric van: navy ink, the yellow bolt, the sky-blue lettering. */
+  --color-ink: #0b1220;
+  --color-ink-2: #131c2e;
+  --color-ink-3: #1e2940;
+  --color-paper: #ffffff;
+  --color-paper-2: #f3f5f8;
+  --color-paper-3: #e5e9ef;
+  --color-volt: #fbbf24;
+  --color-volt-2: #f5a90a;
+  --color-sky: #38b6e8;
+  --color-sky-ink: #0a6a9c;
+  --color-mute: #5a6475;
+  --color-mute-2: #3a4353;
+  --color-emergency: #ef4444;
+  --color-error: #b42318;
+
+  /* Below 1120px the main nav turns into a drawer. src/scripts/site.js uses the same width. */
+  --breakpoint-nav: 70rem;
+
+  --animate-marquee: marquee 48s linear infinite;
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+}
+
+/* Page container: 1240px of content plus gutters. */
+@utility wrap {
+  width: 100%;
+  max-width: calc(1240px + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Small uppercase mono label used above headings, on form fields, and in lists. */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+@layer base {
+  :root {
+    --gutter: clamp(20px, 4vw, 56px);
+    --header-h: 68px;
+  }
+  @media (max-width: 640px) {
+    :root {
+      --gutter: clamp(16px, 4.5vw, 24px);
+      --header-h: 60px;
+    }
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 16px);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-weight: 500;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-volt);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-sky);
+    outline-offset: 3px;
+  }
+  button { cursor: pointer; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0s !important; }
+  }
+}

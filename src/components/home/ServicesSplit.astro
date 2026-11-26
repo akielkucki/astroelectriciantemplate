@@ -1,0 +1,65 @@
+---
+// Two paths: repair (navy, call first) and planned work (light, quote). Lists services where "home" is not false.
+import IconPhone from '../icons/IconPhone.astro';
+import { site, url } from '../../lib/site';
+import { btn, ui } from '../../lib/ui';
+
+interface Props {
+  idx?: string;
+}
+
+const { idx = '01' } = Astro.props;
+const { servicesSection, servicesRepair, servicesInstall, contact } = site;
+
+const h3 = 'text-[clamp(28px,3vw,42px)] font-extrabold leading-[1.05] tracking-[-0.04em]';
+const link = 'group grid grid-cols-[40px_minmax(0,1fr)] gap-x-3 gap-y-1 py-5 no-underline';
+const title = 'text-[20px] font-bold leading-tight tracking-[-0.02em] underline decoration-transparent decoration-1 underline-offset-4 transition-colors group-hover:decoration-current';
+---
+<section id="services" aria-labelledby="services-title">
+  <div class="wrap pt-[clamp(56px,7vw,112px)]">
+    <div class={ui.sectionHead}>
+      <div>
+        <p class={ui.eyebrow}><span class={ui.idx}>{idx}</span> Services</p>
+        <h2 class:list={[ui.h2, 'mt-4.5']} id="services-title">{servicesSection.title}</h2>
+      </div>
+      <p class={ui.lead}>{servicesSection.intro} <a class={ui.textLink} href={url('services/')}>See all services</a></p>
+    </div>
+  </div>
+  <div class="grid md:grid-cols-2">
+    <div class="bg-ink px-(--gutter) py-[clamp(48px,6vw,88px)] text-white md:pr-[clamp(28px,4vw,64px)] md:pl-[max(var(--gutter),calc(100%_-_620px))]">
+      <h3 class={h3}>{servicesSection.repair.title}</h3>
+      <ul class="mt-7 mb-8 list-none border-t border-white/25">
+        {servicesRepair.map((s: any) => (
+          <li class="border-b border-white/10">
+            <a class={link} href={url(s.url)}>
+              <span class="eyebrow row-span-2 pt-1.5 text-white/60">{s.homeNum}</span>
+              <span class={title}>{s.homeName}{s.urgent && <span class="eyebrow ml-2.5 inline-flex items-center gap-1.5 align-[3px] text-white/75 no-underline before:size-[7px] before:rounded-full before:bg-emergency before:content-['']">Call first</span>}</span>
+              <span class="text-white/75">{s.short}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="flex flex-wrap gap-2.5">
+        <a class={btn('primary')} href={contact.phoneHref}><IconPhone />Call {contact.phoneDisplay}</a>
+        <a class={btn('ghostDark')} href="#request" data-topic="Power out">Request a callback</a>
+      </div>
+    </div>
+    <div class="bg-paper-2 px-(--gutter) py-[clamp(48px,6vw,88px)] md:pr-[max(var(--gutter),calc(100%_-_620px))] md:pl-[clamp(28px,4vw,64px)]">
+      <h3 class={h3}>{servicesSection.install.title}</h3>
+      <ul class="mt-7 mb-8 list-none border-t border-ink/25">
+        {servicesInstall.map((s: any) => (
+          <li class="border-b border-ink/10">
+            <a class={link} href={url(s.url)}>
+              <span class="eyebrow row-span-2 pt-1.5 text-mute">{s.homeNum}</span>
+              <span class={title}>{s.homeName}</span>
+              <span class="text-mute-2">{s.short}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="flex flex-wrap gap-2.5">
+        <a class={btn('dark')} href="#request" data-topic={servicesSection.install.topic || undefined}>{servicesSection.install.cta}</a>
+      </div>
+    </div>
+  </div>
+</section>

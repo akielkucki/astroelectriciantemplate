@@ -1,0 +1,13 @@
+// Cloudflare deploy config: a Worker that serves the built static site from dist/ (no server code).
+// Deploy with `npm run deploy` (builds first). Log in once with `npx wrangler login`.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "dmy-electric",
+  "compatibility_date": "2026-11-23",
+  "assets": {
+    "directory": "./dist",
+    // Pages build as folders (/services/generators/index.html), so serve them at /services/generators/.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}

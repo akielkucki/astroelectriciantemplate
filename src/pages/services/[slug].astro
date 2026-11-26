@@ -1,0 +1,107 @@
+---
+// One page per enabled entry in site.json "services". Edit the copy there, not here.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import CallCtas from '../../components/CallCtas.astro';
+import FaqList from '../../components/FaqList.astro';
+import RequestBand from '../../components/RequestBand.astro';
+import { site, url } from '../../lib/site';
+import { pad } from '../../lib/prepare';
+import { ui } from '../../lib/ui';
+
+export function getStaticPaths() {
+  return site.services.map((item: any) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const { area, contact, business, hours } = site;
+const crumbs = [{ label: 'Services', href: 'services/' }, { label: item.menuName }];
+const grid = 'wrap grid items-start gap-x-[clamp(40px,6vw,88px)] gap-y-12 md:grid-cols-2';
+---
+<Base
+  key="service"
+  title={`${item.name} in ${area.primaryTown}, ${contact.state} | ${business.name}`}
+  description={`${item.short} ${business.name} serves ${area.summary}. Call ${contact.phoneDisplay}.`}
+  section="services"
+  hasForm
+  crumbs={crumbs}
+  schema={['business', 'service', 'faq', 'breadcrumb']}
+  faq={item.faq}
+  item={item}
+>
+  <PageHead crumbs={crumbs} idx={item.num} eyebrow={item.groupName} title={`${item.name} in ${area.primaryTown}, ${contact.state}.`} lead={item.body} photo={item.photo}>
+    <CallCtas label={`Request ${item.menuName.toLowerCase()}`} topic={item.topic} />
+    <p class="eyebrow mt-4.5 text-mute-2">{hours.display} · Written price before work starts</p>
+  </PageHead>
+
+  <section class={ui.section} aria-label="What we see and what to watch for">
+    <div class={grid}>
+      {item.common.length > 0 && (
+        <div>
+          <p class={ui.eyebrow}>Common calls</p>
+          <ul class={ui.compactList}>
+            {item.common.map((x: string, i: number) => <li class={ui.compactRow}><span class="eyebrow pt-1 text-mute">{pad(i + 1)}</span><span class={ui.compactText}>{x}</span></li>)}
+          </ul>
+        </div>
+      )}
+      {item.signs.length > 0 && (
+        <div>
+          <p class={ui.eyebrow}>{item.signsTitle}</p>
+          <ul class={ui.compactList}>
+            {item.signs.map((x: string, i: number) => <li class={ui.compactRow}><span class="eyebrow pt-1 text-mute">{pad(i + 1)}</span><span class={ui.compactText}>{x}</span></li>)}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {item.faq.length > 0 && (
+    <section class:list={[ui.section, 'bg-paper-2']} aria-labelledby="faq-title">
+      <div class="wrap grid items-start gap-x-[clamp(40px,6vw,88px)] gap-y-8 md:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
+        <div class="md:sticky md:top-[calc(var(--header-h)+32px)]">
+          <p class={ui.eyebrow}>Questions</p>
+          <h2 class="mt-4.5 mb-5 text-[clamp(30px,3.4vw,48px)] font-extrabold leading-[1.04] tracking-[-0.04em] text-balance" id="faq-title">{item.menuName}: what people ask.</h2>
+          <p class={ui.lead}>Something else? Call <a class={ui.textLink} href={contact.phoneHref}>{contact.phoneDisplay}</a>.</p>
+        </div>
+        <FaqList items={item.faq} />
+      </div>
+    </section>
+  )}
+
+  <section class={ui.section} aria-label="Related">
+    <div class={grid}>
+      {item.related.length > 0 && (
+        <div>
+          <p class={ui.eyebrow}>More {item.groupName.toLowerCase()}</p>
+          <ul class:list={[ui.rowList, 'mt-3.5']}>
+            {item.related.map((s: any) => (
+              <li class={ui.row}>
+                <a class={ui.rowLink} href={url(s.url)}>
+                  <span class={ui.rowIdx}>{s.num}</span>
+                  <span class={ui.rowTitle}>{s.name}</span>
+                  <span class={ui.rowDesc}>{s.short}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <div>
+        {item.guides.length > 0 && (
+          <>
+            <p class={ui.eyebrow}>Guides</p>
+            <ul class={ui.compactList}>
+              {item.guides.map((a: any) => <li class={ui.compactRow}><a class={`${ui.compactText} col-span-2 no-underline hover:underline hover:underline-offset-4`} href={url(a.url)}>{a.title}</a></li>)}
+            </ul>
+          </>
+        )}
+        <p class:list={[ui.eyebrow, item.guides.length > 0 && 'mt-10']}>Towns we cover</p>
+        <p class="mt-3.5 leading-[2.1]">
+          {area.towns.map((t: any) => <>{t.hasPage ? <a class="mr-3.5 whitespace-nowrap underline decoration-1 underline-offset-4 hover:text-sky-ink" href={url(t.url)}>{t.name}</a> : <span class="mr-3.5 whitespace-nowrap">{t.name}</span>}{' '}</>)}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <RequestBand />
+</Base>

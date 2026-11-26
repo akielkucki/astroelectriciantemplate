@@ -1,0 +1,29 @@
+---
+// Scrolling brand strip under the hero. Data: site.json marquee. site.js wires the Pause button (data-paused on the section).
+import { site, url, comment } from '../lib/site';
+
+const { marquee, business, area } = site;
+const items: { name: string; logo: string }[] = marquee.items;
+const list = 'flex list-none items-center gap-[clamp(40px,5vw,72px)] pr-[clamp(40px,5vw,72px)] *:whitespace-nowrap *:text-[clamp(18px,1.8vw,24px)] *:font-bold *:tracking-[-0.02em] *:text-mute motion-reduce:flex-wrap motion-reduce:gap-y-3 motion-reduce:px-(--gutter)';
+---
+{items.length > 0 && (
+  <section class="group overflow-hidden border-b border-ink/10 pt-5.5 pb-7" aria-label={marquee.label} data-marquee>
+    <div class="wrap flex items-center gap-4 text-mute-2">
+      <p class="eyebrow tracking-[0.08em]">{marquee.label}</p>
+      <span class="h-px flex-1 bg-ink/10" aria-hidden="true"></span>
+      <p class="eyebrow tracking-[0.08em] max-sm:hidden">{business.yearFounded && `Since ${business.yearFounded} · `}{area.towns.length} towns · {area.region}</p>
+      <button class="eyebrow min-h-8 rounded-md border border-ink/25 px-2.5 tracking-[0.08em] text-mute-2 hover:border-ink hover:text-ink motion-reduce:hidden" type="button" aria-pressed="false" data-marquee-toggle>Pause</button>
+    </div>
+    <Fragment set:html={comment('CLIENT: list brands the shop really installs and services, or client logos with permission ({ "name", "logo": "assets/img/logo.svg" }).')} />
+    <div class="mt-5 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)] motion-reduce:[mask-image:none]">
+      <div class="flex w-max animate-marquee group-hover:[animation-play-state:paused] group-data-paused:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:animate-none">
+        <ul class={list}>
+          {items.map((x) => <li>{x.logo ? <img class="h-7 w-auto opacity-75 grayscale" src={url(x.logo)} alt={x.name} height="28" loading="lazy"> : x.name}</li>)}
+        </ul>
+        <ul class={`${list} motion-reduce:hidden`} aria-hidden="true">
+          {items.map((x) => <li>{x.logo ? <img class="h-7 w-auto opacity-75 grayscale" src={url(x.logo)} alt="" height="28" loading="lazy"> : x.name}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+)}

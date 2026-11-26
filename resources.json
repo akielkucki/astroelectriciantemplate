@@ -1,0 +1,270 @@
+{
+  "page": {
+    "h1": "Plain answers from real service calls.",
+    "lead": "Short guides on what we see most in {{area.region}} homes: power out on part of the house, tripping breakers, backup power, and the upgrades that come with it."
+  },
+  "updated": "2026-11-23",
+
+  "groups": [
+    { "id": "troubleshooting", "name": "When something stops working", "intro": "Quick checks before you call, and when to stop and call." },
+    { "id": "backup", "name": "Backup power", "intro": "Generators, batteries, and staying safe during an outage." },
+    { "id": "planning", "name": "Planning and upgrades", "intro": "Panels, EV chargers, and what to ask before you buy." }
+  ],
+
+  "articles": [
+    {
+      "slug": "power-out-checklist",
+      "group": "troubleshooting",
+      "title": "Power out in part of the house? Check these first.",
+      "menuTitle": "Power-out checklist",
+      "summary": "A few quick checks that solve a lot of partial outages, and the signs that mean you should stop and call.",
+      "services": ["emergency", "troubleshooting"],
+      "sections": [
+        {
+          "h": "First, safety",
+          "p": [
+            "If anything is sparking, smoking, hot to the touch, or smells like burning plastic, do not keep resetting things. Turn that circuit off at the panel if you can reach it safely, and call {{contact.phoneDisplay}}. If you see fire or smoke, leave and call 911.",
+            "Never touch a downed power line or anything it is resting on. Call your utility."
+          ]
+        },
+        {
+          "h": "1. Is it the whole street?",
+          "p": ["Look outside. If the neighbors are dark too, it is a utility outage. Report it to your utility and wait it out, or start your generator if you have one."]
+        },
+        {
+          "h": "2. The breaker panel",
+          "p": ["A tripped breaker usually sits in the middle position, not fully on or off. Push it firmly to OFF, then back to ON. If it trips again right away, leave it off and call."]
+        },
+        {
+          "h": "3. GFCI outlets",
+          "p": ["Kitchens, baths, garages, basements, and outdoor outlets are usually protected by a GFCI outlet with test and reset buttons. One GFCI can protect several outlets downstream, sometimes in another room. Find it and press reset."]
+        },
+        {
+          "h": "4. Half the house dim or dead",
+          "p": ["If lights are dim on some circuits and bright on others, or 240-volt appliances like the dryer and AC stopped while some lights still work, you may have lost one leg of your service. That is a utility or service problem, not a breaker. Call your utility and then us."]
+        }
+      ],
+      "whenToCall": "If none of these bring the power back, call {{contact.phoneDisplay}} and tell us what you already checked. It saves time on the visit."
+    },
+    {
+      "slug": "breaker-keeps-tripping",
+      "group": "troubleshooting",
+      "title": "Why a breaker keeps tripping, and what to do about it.",
+      "menuTitle": "Breaker keeps tripping",
+      "summary": "A breaker trips to protect the wire behind the wall. Here is how to tell an overloaded circuit from a real fault.",
+      "services": ["troubleshooting", "panel-upgrades"],
+      "sections": [
+        {
+          "h": "What the breaker is doing",
+          "p": ["A breaker shuts off a circuit when more current flows than the wire can safely carry, or when current is leaking somewhere it should not. Tripping is the breaker doing its job. The question is why."]
+        },
+        {
+          "h": "Overload: too much on one circuit",
+          "p": ["The most common cause. A space heater and a hair dryer on the same bathroom circuit, or a window AC and a vacuum in the same bedroom, can pull more than a 15-amp circuit allows."],
+          "list": [
+            "It trips after a few minutes of heavy use, not instantly",
+            "It resets fine once something is unplugged",
+            "The fix is moving a load, or adding a dedicated circuit"
+          ]
+        },
+        {
+          "h": "Short or ground fault",
+          "p": ["A breaker that trips the instant you reset it, or trips with nothing plugged in, points to a short or ground fault in the wiring, a device, or an appliance. Leave it off and call."]
+        },
+        {
+          "h": "AFCI and GFCI breakers",
+          "p": ["Newer panels use breakers that also detect arcing or ground faults. They sometimes trip on older appliances or motors. Repeated trips are still worth a look, because they can also be catching a real problem."]
+        }
+      ],
+      "whenToCall": "Call {{contact.phoneDisplay}} if a breaker trips with nothing plugged in, trips the moment you reset it, feels warm, or if you smell burning near the panel."
+    },
+    {
+      "slug": "gfci-outlet-wont-reset",
+      "group": "troubleshooting",
+      "title": "GFCI outlet won't reset? Here is what it means.",
+      "menuTitle": "GFCI won't reset",
+      "summary": "GFCI outlets protect you from shocks in wet areas. When one will not reset, it is usually one of four things.",
+      "services": ["troubleshooting", "emergency"],
+      "sections": [
+        {
+          "h": "What a GFCI does",
+          "p": ["A GFCI outlet compares the current going out and coming back. If some of it leaks to ground, through water or through a person, it shuts off in a fraction of a second. Code requires them in kitchens, bathrooms, garages, basements, laundry areas, and outdoors."]
+        },
+        {
+          "h": "Why it will not reset",
+          "list": [
+            "There is no power reaching it. Check the breaker first. Most GFCIs will not reset without power.",
+            "Something plugged in downstream has a fault. Unplug everything on that circuit and try again.",
+            "Water got into an outdoor or garage outlet. Let it dry out, and add an in-use cover.",
+            "The GFCI itself has worn out. They do not last forever, and replacing one is routine."
+          ]
+        },
+        {
+          "h": "Test them once a month",
+          "p": ["Press test, make sure the outlet goes dead, then press reset. A GFCI that does not cut the power when tested is not protecting anyone and should be replaced."]
+        }
+      ],
+      "whenToCall": "If the GFCI still will not reset with everything unplugged and the breaker on, or if it trips every time it rains, call {{contact.phoneDisplay}}."
+    },
+    {
+      "slug": "generator-or-battery",
+      "group": "backup",
+      "title": "Standby generator or home battery: which fits your house?",
+      "menuTitle": "Generator or battery?",
+      "summary": "Both keep the lights on when the grid goes down. They differ in run time, noise, fuel, and what they can power.",
+      "services": ["generators", "battery-backup", "generator-hookups"],
+      "sections": [
+        {
+          "h": "Start with what you want to run",
+          "p": ["Make a short list: heat, the fridge and freezer, the sump or well pump, lights, internet, and anything medical. Then decide whether you need those for a few hours or a few days. That answer points to the right system."]
+        },
+        {
+          "h": "Standby generator (Generac)",
+          "list": [
+            "Runs on natural gas or propane, so it can go for days",
+            "Can power the whole house, including central air",
+            "Starts on its own within seconds through an automatic transfer switch",
+            "Needs a pad outside, a gas line, a permit, and yearly service"
+          ]
+        },
+        {
+          "h": "Home battery (EcoFlow, Anker SOLIX)",
+          "list": [
+            "Silent, no fuel, no exhaust, and can sit in a garage or basement",
+            "Switches over almost instantly",
+            "Covers essential circuits for hours, longer if solar or a generator can recharge it",
+            "Large loads like central air and electric ranges drain it fast"
+          ]
+        },
+        {
+          "h": "Portable generator with an inlet",
+          "p": ["If you already own a portable generator, an outdoor inlet and a panel interlock let it power selected circuits safely. It is the lowest-cost option, but someone has to roll it out, fuel it, and start it."]
+        }
+      ],
+      "whenToCall": "Call {{contact.phoneDisplay}} and we will look at your panel and what you want to run, then quote the options that make sense for your house."
+    },
+    {
+      "slug": "portable-generator-safety",
+      "group": "backup",
+      "title": "Using a portable generator safely during an outage.",
+      "menuTitle": "Portable generator safety",
+      "summary": "Portable generators save a lot of food and frozen pipes. Used wrong, they are dangerous. Here are the rules that matter.",
+      "services": ["generator-hookups", "generators"],
+      "sections": [
+        {
+          "h": "Carbon monoxide",
+          "p": ["Never run a generator in the house, the garage, a basement, or a shed, even with the door open. Keep it outdoors and well away from windows, doors, and vents. The CDC recommends at least 20 feet. Put battery carbon monoxide alarms on every floor."]
+        },
+        {
+          "h": "Never back-feed an outlet",
+          "p": ["A cord with two male ends plugged into a wall outlet can send power back onto the utility lines and injure a line worker, and it can start a fire in your wiring. Use extension cords to individual appliances, or have an inlet and interlock or transfer switch installed."]
+        },
+        {
+          "h": "Cords and fuel",
+          "list": [
+            "Use heavy outdoor-rated cords sized for the load",
+            "Let the generator cool before refueling",
+            "Store fuel away from the house in approved containers",
+            "Keep the generator dry, under an open canopy if it is raining"
+          ]
+        }
+      ],
+      "whenToCall": "If you want the generator to power your furnace, well pump, or panel circuits without cords through a window, call {{contact.phoneDisplay}} about an inlet and interlock."
+    },
+    {
+      "slug": "storm-season-checklist",
+      "group": "backup",
+      "title": "Before storm season: a 10-minute backup power check.",
+      "menuTitle": "Storm-season checklist",
+      "summary": "A short list to run through before winter ice and summer thunderstorms, whether you have a generator, a battery, or neither.",
+      "services": ["maintenance", "generators", "battery-backup"],
+      "sections": [
+        {
+          "h": "If you have a standby generator",
+          "list": [
+            "Check the controller for warnings or error codes",
+            "Make sure the weekly exercise is running",
+            "Clear leaves, snow, and plants from around the unit",
+            "Book the yearly service if it has been more than 12 months"
+          ]
+        },
+        {
+          "h": "If you have a home battery",
+          "list": [
+            "Keep it charged, or set it to hold a reserve for outages",
+            "Update the app and firmware",
+            "Know which circuits it covers and which it does not"
+          ]
+        },
+        {
+          "h": "If you have neither",
+          "list": [
+            "Flashlights and fresh batteries in an easy spot",
+            "A battery backup for the sump pump if you have one",
+            "A plan for the fridge and freezer: keep the doors shut",
+            "Carbon monoxide alarms on every floor"
+          ]
+        }
+      ],
+      "whenToCall": "Call {{contact.phoneDisplay}} to book generator service or to get a quote on backup power before the next storm."
+    },
+    {
+      "slug": "panel-upgrade-signs",
+      "group": "planning",
+      "title": "Do you need a panel upgrade? Six signs.",
+      "menuTitle": "Panel upgrade signs",
+      "summary": "Older panels were sized for older houses. Here is when a panel or service upgrade is worth pricing.",
+      "services": ["panel-upgrades", "inspections", "ev-chargers"],
+      "sections": [
+        {
+          "h": "Six signs",
+          "list": [
+            "You still have fuses, or a 60-amp or 100-amp service",
+            "Every slot is full, or tandem breakers are doubled up",
+            "Breakers trip when two big appliances run together",
+            "You are adding a generator, EV charger, heat pump, or kitchen",
+            "The panel is Federal Pacific, Zinsco, or shows rust or scorching",
+            "Lights dim across the house when big loads start"
+          ]
+        },
+        {
+          "h": "What an upgrade involves",
+          "p": ["A load calculation first, then a permit. On the day, the utility disconnects power, we replace the panel and often the meter base, and the inspector signs off before power is restored. Most homes are without power for most of one day."]
+        },
+        {
+          "h": "Not always 200 amps",
+          "p": ["Some homes need a new panel but not more capacity. A load calculation tells us what the house actually needs."]
+        }
+      ],
+      "whenToCall": "Send a photo of your panel with the door open to {{contact.phoneDisplay}} and we can tell you a lot before we visit."
+    },
+    {
+      "slug": "ev-charger-checklist",
+      "group": "planning",
+      "title": "Before you buy an EV charger.",
+      "menuTitle": "EV charger checklist",
+      "summary": "What to check before you order a Level 2 charger, so it works with your panel and your parking spot.",
+      "services": ["ev-chargers", "panel-upgrades"],
+      "sections": [
+        {
+          "h": "Level 1 or Level 2",
+          "p": ["Level 1 uses a regular outlet and adds about 3 to 5 miles of range an hour. Level 2 runs on 240 volts and adds roughly 20 to 40 miles an hour. Most owners who drive daily want Level 2."]
+        },
+        {
+          "h": "Match the charger to the circuit",
+          "p": ["A charger can draw up to 80 percent of its circuit continuously. A 48-amp charger needs a 60-amp circuit, a 40-amp charger needs a 50-amp circuit, and so on. Many chargers can be set lower if the panel is tight."]
+        },
+        {
+          "h": "Questions to answer first",
+          "list": [
+            "Where do you park, and how far is it from the panel?",
+            "Does the panel have room, or will it need a load manager or upgrade?",
+            "Hardwired or plug-in?",
+            "Does your utility offer an EV rate or a rebate?"
+          ]
+        }
+      ],
+      "whenToCall": "Call {{contact.phoneDisplay}} before you buy. We will check the panel and tell you which charger setting fits."
+    }
+  ]
+}

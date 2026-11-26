@@ -1,0 +1,54 @@
+---
+// Services hub: every enabled service, grouped by site.json serviceGroups.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import CallCtas from '../../components/CallCtas.astro';
+import RequestBand from '../../components/RequestBand.astro';
+import { site, url } from '../../lib/site';
+import { pad } from '../../lib/prepare';
+import { ui } from '../../lib/ui';
+
+const { area, contact, business, servicesPage, serviceGroups, photos } = site;
+const crumbs = [{ label: 'Services' }];
+---
+<Base
+  key="services"
+  title={`Electrical Services in ${area.primaryTown}, ${contact.state}: Generators, Panels, EV Chargers | ${business.name}`}
+  description={`Standby generators, home battery backup, panel upgrades, EV chargers, lighting, and electrical repairs in ${area.summary}. Written price before work starts.`}
+  section="services"
+  hasForm
+  crumbs={crumbs}
+  schema={['business', 'services', 'breadcrumb']}
+>
+  <PageHead crumbs={crumbs} eyebrow="Services" title={servicesPage.h1} lead={servicesPage.lead} photo={photos.services}>
+    <CallCtas />
+  </PageHead>
+
+  {serviceGroups.map((g: any, i: number) => (
+    <section class:list={[ui.section, { 'bg-paper-2': g.alt }]} id={g.id} aria-labelledby={`group-${g.id}`}>
+      <div class="wrap">
+        <div class={ui.sectionHead}>
+          <div>
+            <p class={ui.eyebrow}><span class={ui.idx}>{pad(i + 1)}</span> {g.name}</p>
+            <h2 class:list={[ui.h2, 'mt-4.5']} id={`group-${g.id}`}>{g.title}</h2>
+          </div>
+          <p class={ui.lead}>{g.intro}</p>
+        </div>
+        <ul class={ui.rowList}>
+          {g.items.map((s: any) => (
+            <li class={ui.row}>
+              <a class={ui.rowLink} href={url(s.url)}>
+                <span class={ui.rowIdx}>{s.num}</span>
+                <span class={ui.rowTitle}>{s.name}{s.urgent && <span class="eyebrow ml-2.5 inline-flex items-center gap-1.5 align-[3px] text-mute-2 before:size-[7px] before:rounded-full before:bg-emergency before:content-['']">Call first</span>}</span>
+                <span class={ui.rowDesc}>{s.short}</span>
+                <span class={ui.rowGo} aria-hidden="true">Details</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <RequestBand />
+</Base>

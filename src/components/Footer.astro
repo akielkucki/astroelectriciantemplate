@@ -1,0 +1,55 @@
+---
+import IconBolt from './icons/IconBolt.astro';
+import { site, url } from '../lib/site';
+
+const { business, contact, hours } = site;
+const pages = [
+  { label: 'Home', href: '' },
+  { label: 'Services', href: 'services/' },
+  { label: 'Service areas', href: 'areas/' },
+  { label: 'Resources', href: 'resources/' },
+  { label: 'Contact', href: 'contact/' },
+  { label: 'Privacy policy', href: 'privacy/' },
+  { label: 'Terms', href: 'terms/' },
+];
+const link = 'inline-flex min-h-9 items-center text-white no-underline hover:underline hover:underline-offset-4';
+---
+<footer class="bg-ink pt-18 pb-12 text-white">
+  <div class="wrap">
+    <div class="grid grid-cols-2 gap-x-[clamp(32px,5vw,72px)] gap-y-10 md:grid-cols-[minmax(0,1.4fr)_repeat(2,minmax(0,1fr))]">
+      <div class="col-span-2 md:col-span-1">
+        <p class="flex items-center gap-2.5 text-[22px] font-bold tracking-[-0.025em]">
+          <span class="grid size-8 place-items-center rounded-md bg-volt text-ink"><IconBolt class="size-5" /></span>
+          {business.name}
+        </p>
+        <p class="mt-3 max-w-[34ch] text-white/75">{business.tagline}</p>
+        <address class="mt-6 leading-[1.7] text-white/75 not-italic">
+          {business.name}<br>
+          {contact.street && <>{contact.street}<br></>}
+          {contact.cityLine}<br>
+          <a class="text-white" href={contact.phoneHref}>{contact.phoneDisplay}</a>
+        </address>
+      </div>
+      <div>
+        <h2 class="eyebrow mb-3.5 text-white/60">Reach us</h2>
+        <ul class="list-none text-white/75">
+          <li><a class={`${link} text-[22px] font-bold tracking-[-0.02em]`} href={contact.phoneHref}>Call {contact.phoneDisplay}</a></li>
+          {contact.smsHref && <li><a class={link} href={contact.smsHref}>Text us</a></li>}
+          {contact.email && <li><a class={link} href={contact.emailHref}>{contact.email}</a></li>}
+          <li><p class="mt-1">{hours.display}</p></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="eyebrow mb-3.5 text-white/60">Pages</h2>
+        <ul class="list-none">
+          {pages.map((p) => <li><a class={link} href={url(p.href)}>{p.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="eyebrow mt-14 flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-white/10 pt-6 tracking-[0.08em] text-white/60">
+      <p>&copy; {site.year} {business.legalName}</p>
+      {business.license && <p>{business.licenseLabel}: {business.license}</p>}
+      {site.site.credit && <p>{site.site.credit}</p>}
+    </div>
+  </div>
+</footer>

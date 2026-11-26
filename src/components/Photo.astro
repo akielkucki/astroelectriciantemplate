@@ -1,0 +1,46 @@
+---
+// A job photo, or a labeled placeholder until the client's real photo is in site.json.
+// Pexels example photos are built from "pexels": <id> in src/lib/prepare.ts.
+import { url, comment } from '../lib/site';
+
+interface Props {
+  /** { src, srcset?, alt, width, height, caption?, need, path, eager? } from site.json (see src/lib/prepare.ts). */
+  photo: Record<string, any>;
+  /** Classes for the image or placeholder box, usually an aspect ratio and a radius. */
+  class?: string;
+  /** The sizes attribute for srcset, for example "(min-width: 1024px) 40vw, 100vw". */
+  sizes?: string;
+  /** Load right away with high priority. Use for photos above the fold. */
+  eager?: boolean;
+}
+
+const { photo, class: cls = 'aspect-3/2 rounded-xl', sizes = '(min-width: 1024px) 50vw, 100vw' } = Astro.props;
+const eager = Astro.props.eager ?? photo.eager;
+---
+<figure class="m-0">
+  {photo.hasSrc ? (
+    <img
+      class:list={['block h-auto w-full bg-paper-3 object-cover', cls]}
+      src={url(photo.src)}
+      srcset={photo.srcset || undefined}
+      sizes={photo.srcset ? sizes : undefined}
+      alt={photo.alt}
+      width={photo.width}
+      height={photo.height}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : undefined}
+      decoding="async"
+    >
+  ) : (
+    <>
+      <Fragment set:html={comment(`CLIENT: replace with a real photo (${photo.need}). Set ${photo.path} in site.json. Do not generate one.`)} />
+      <div class:list={['flex w-full flex-col justify-between gap-4 bg-ink-2 p-[clamp(16px,2.4vw,28px)] text-white/75', cls]} role="img" aria-label={`Photo placeholder: ${photo.alt}`}>
+        <span class="eyebrow text-white">Client photo goes here</span>
+        <span class="max-w-[30ch] text-[15px] leading-[1.45]">{photo.need}</span>
+        <span class="eyebrow text-[10px] text-white/60">site.json: {photo.path}</span>
+      </div>
+    </>
+  )}
+  {photo.stock && <Fragment set:html={comment(`CLIENT: Pexels stock example. Replace with a real job photo: ${photo.need}`)} />}
+  {photo.caption && <figcaption class="eyebrow mt-2.5 text-mute-2">{photo.caption}</figcaption>}
+</figure>

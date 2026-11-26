@@ -1,0 +1,22 @@
+---
+// Bottom call / text / request bar on phones. site.js sets data-hidden while the form or the menu drawer is in use.
+import IconPhone from './icons/IconPhone.astro';
+import { site } from '../lib/site';
+import { btn } from '../lib/ui';
+
+interface Props {
+  requestHref: string;
+}
+
+const { requestHref } = Astro.props;
+const { contact } = site;
+---
+<nav
+  class="fixed inset-x-3 bottom-[calc(10px+env(safe-area-inset-bottom,0px))] z-[90] grid auto-cols-fr grid-flow-col gap-2 rounded-xl border border-white/15 bg-ink p-2 transition duration-200 data-hidden:invisible data-hidden:translate-y-[calc(100%+24px)] data-hidden:opacity-0 md:hidden"
+  aria-label="Quick contact"
+  data-dock
+>
+  <a class={btn('dock', 'md', 'px-2.5')} href={contact.phoneHref}><IconPhone />Call</a>
+  {contact.smsHref && <a class={btn('dock', 'md', 'px-2.5')} href={contact.smsHref}>Text</a>}
+  <a class={btn('primary', 'md', 'px-2.5')} href={requestHref}>Request</a>
+</nav>

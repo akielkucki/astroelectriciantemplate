@@ -1,0 +1,53 @@
+---
+// Three recent jobs: the first one large, two stacked beside it. Data: site.json projects, projectsSection.
+import Photo from '../Photo.astro';
+import { site, url, comment } from '../../lib/site';
+import { ui } from '../../lib/ui';
+
+interface Props {
+  idx?: string;
+}
+
+const { idx = '02' } = Astro.props;
+const { projects, projectsSection, projectsSample } = site;
+---
+{projects.length > 0 ? (
+  <section class={ui.section} id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class={ui.sectionHead}>
+        <div>
+          <p class={ui.eyebrow}><span class={ui.idx}>{idx}</span> Recent work</p>
+          <h2 class:list={[ui.h2, 'mt-4.5']} id="work-title">{projectsSection.title}</h2>
+        </div>
+        <p class={ui.lead}>
+          {projectsSection.intro}
+          {projectsSample && <> <span class="eyebrow inline-flex rounded-sm border border-dashed border-ink/25 px-2 py-0.5 align-middle text-[10px] text-mute-2">Sample projects</span></>}
+        </p>
+      </div>
+      <div class="grid gap-x-[clamp(32px,4vw,64px)] gap-y-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+        {projects.map((p: any, i: number) => (
+          <article class:list={{ 'md:row-span-2': i === 0 }}>
+            <Photo
+              photo={p.photo}
+              class={i === 0 ? 'aspect-3/2 rounded-xl md:aspect-4/3' : 'aspect-3/2 rounded-xl md:aspect-16/9'}
+              sizes={i === 0 ? '(min-width: 768px) 55vw, 100vw' : '(min-width: 768px) 45vw, 100vw'}
+            />
+            <div class="mt-4.5">
+              <p class="eyebrow text-mute-2">{p.tag}{p.town && ` · ${p.town}`}</p>
+              <h3 class:list={['mt-2 mb-2.5 font-extrabold leading-[1.12] tracking-[-0.03em] text-balance', i === 0 ? 'text-[clamp(26px,2.6vw,36px)]' : 'text-[clamp(22px,2vw,28px)]']}>{p.title}</h3>
+              <p class="max-w-[40em] text-mute-2">{p.summary}</p>
+              {p.facts.length > 0 && (
+                <dl class="mt-4 flex flex-wrap gap-x-7 gap-y-2.5 border-t border-ink/10 pt-3.5">
+                  {p.facts.map((f: any) => <div><dt class="eyebrow text-mute-2">{f.k}</dt><dd class="text-[15px] font-semibold">{f.v}</dd></div>)}
+                </dl>
+              )}
+              {p.serviceLink && <a class:list={[ui.textLink, 'mt-3 inline-flex min-h-8 items-center']} href={url(p.serviceLink.url)}>{p.serviceLink.name}</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+) : (
+  <Fragment set:html={comment('CLIENT: add 3 real recent jobs to "projects" in site.json (photo, town, what was done).')} />
+)}

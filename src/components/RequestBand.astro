@@ -1,0 +1,19 @@
+---
+// "Tell us what is going on": the steps beside the request form. Ends the hub, service, and town pages.
+import LeadForm from './LeadForm.astro';
+import Steps from './Steps.astro';
+import { ui } from '../lib/ui';
+---
+<section class:list={[ui.section, 'bg-paper-2']} aria-labelledby="request-band-title">
+  <div class="wrap grid items-start gap-x-[clamp(40px,6vw,88px)] gap-y-10 md:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)]">
+    <div>
+      <p class={ui.eyebrow}>Request service</p>
+      <h2 class:list={[ui.h2, 'mt-4.5 mb-5']} id="request-band-title">Tell us what is going on.</h2>
+      <p class={ui.lead}>Three fields. The owner gets a text with your request, and you get an automatic text back so you know it went through.</p>
+      <Steps class="mt-8" />
+    </div>
+    <div id="request">
+      <LeadForm />
+    </div>
+  </div>
+</section>

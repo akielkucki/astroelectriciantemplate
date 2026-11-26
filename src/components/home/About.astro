@@ -1,0 +1,18 @@
+---
+// Short centered "about" note under the marquee. Copy: site.json about.
+import { site, url } from '../../lib/site';
+
+const { about, business } = site;
+const links: { label: string; href: string }[] = about.links || [];
+---
+<section class="py-[clamp(48px,6vw,80px)]" aria-label={`About ${business.name}`}>
+  <div class="wrap">
+    <div class="mx-auto max-w-[760px]">
+      <p class="text-[clamp(18px,1.5vw,21px)] leading-normal tracking-[-0.01em] text-pretty">{about.lead}</p>
+      <p class="mt-4 text-[14.5px] text-mute-2">
+        {about.small}{' '}
+        {links.map((l, i) => <><a class="text-sky-ink underline decoration-1 underline-offset-3" href={url(l.href)}>{l.label}</a>{i < links.length - 1 && ' · '}</>)}
+      </p>
+    </div>
+  </div>
+</section>

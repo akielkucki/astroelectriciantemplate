@@ -1,0 +1,43 @@
+---
+// Two phone screens: the text the owner gets and the auto-reply. Copy: site.json "sms". site.js fills the owner text live as the form is typed.
+import { site } from '../lib/site';
+import { ui } from '../lib/ui';
+
+const { sms, business } = site;
+const screen = 'flex-1 min-h-[196px] rounded-xl bg-ink-2 px-3.5 pt-3 pb-4.5 text-white';
+const top = 'eyebrow flex justify-between text-[10px] tracking-[0.08em] text-white/60';
+const from = 'mt-2.5 mb-3.5 border-b border-white/10 pb-2.5 text-center text-sm font-bold tracking-[-0.01em]';
+const bubble = 'max-w-[94%] rounded-[10px_10px_10px_2px] border border-white/10 bg-ink-3 px-3 py-2.5 text-[14.5px] leading-[1.42] [overflow-wrap:anywhere]';
+const cap = 'eyebrow mt-2.5 tracking-[0.08em] text-mute-2';
+---
+<div>
+  <div class="mb-4.5 flex flex-wrap justify-between gap-x-4 gap-y-1.5 border-b border-ink/10 pb-3.5">
+    <p class={ui.eyebrow}>What happens when you hit send</p>
+    <p class="eyebrow tracking-[0.06em] text-mute" data-sms-label>{sms.label}</p>
+  </div>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <figure class="flex flex-col">
+      <div class={screen}>
+        <p class={top}><span>Text message</span><span>Now</span></p>
+        <p class={from}>{sms.ownerFrom}</p>
+        <p
+          class={bubble}
+          data-sms-owner
+          data-template={sms.ownerTemplate}
+          data-sample-name={sms.sample?.name}
+          data-sample-phone={sms.sample?.phone}
+          data-sample-issue={sms.sample?.issue}
+        >{sms.ownerSample}</p>
+      </div>
+      <figcaption class={cap}>What the owner sees</figcaption>
+    </figure>
+    <figure class="flex flex-col">
+      <div class={screen}>
+        <p class={top}><span>Text message</span><span>Now</span></p>
+        <p class={from}>{business.name}</p>
+        <p class={bubble}>{sms.autoReply}</p>
+      </div>
+      <figcaption class={cap}>What you get back</figcaption>
+    </figure>
+  </div>
+</div>

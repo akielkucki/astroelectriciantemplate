@@ -1,0 +1,25 @@
+---
+// Breadcrumbs. Pass the same list you give the layout; Home is added here.
+import { url, type Crumb } from '../lib/site';
+
+interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props;
+const crumbs = [{ label: 'Home', href: '' }, ...items];
+---
+{items.length > 0 && (
+  <nav class="eyebrow tracking-[0.08em]" aria-label="Breadcrumb">
+    <ol class="mb-5.5 flex list-none flex-wrap gap-x-2.5 gap-y-1 text-mute-2">
+      {crumbs.map((c, i) => (
+        <li class="flex gap-2.5">
+          {i > 0 && <span class="text-mute" aria-hidden="true">/</span>}
+          {c.href != null
+            ? <a class="no-underline hover:text-ink hover:underline hover:underline-offset-3" href={url(c.href)}>{c.label}</a>
+            : <span class="text-ink" aria-current="page">{c.label}</span>}
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}

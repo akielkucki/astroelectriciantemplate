@@ -1,0 +1,8 @@
+---
+// The yellow bolt from the van. Pass a class to size and color it.
+interface Props {
+  class?: string;
+}
+const { class: cls = 'size-6' } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 1.5 3.5 13.5H11L9 22.5l11.5-13H13z" fill="currentColor"/></svg>

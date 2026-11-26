@@ -1,0 +1,27 @@
+---
+// Homepage request block: heading, the form (#request), and the two-phone SMS demo.
+import LeadForm from '../LeadForm.astro';
+import SmsDemo from '../SmsDemo.astro';
+import { ui } from '../../lib/ui';
+
+interface Props {
+  idx?: string;
+}
+
+const { idx = '03' } = Astro.props;
+---
+<section class:list={[ui.section, 'bg-paper-2']} aria-labelledby="req-title">
+  <div class="wrap grid items-start gap-x-[clamp(40px,6vw,88px)] gap-y-8 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:[grid-template-areas:'head_form''sms_form']">
+    <div class="lg:[grid-area:head]">
+      <p class={ui.eyebrow}><span class={ui.idx}>{idx}</span> Request service</p>
+      <h2 class:list={[ui.h2, 'mt-4.5 mb-5']} id="req-title">The owner gets a text. So do you.</h2>
+      <p class={ui.lead}>Three fields, about 30 seconds. The request goes straight to the owner's phone, and you get a confirmation text back so you know it landed.</p>
+    </div>
+    <div class="lg:[grid-area:form]" id="request">
+      <LeadForm />
+    </div>
+    <div class="lg:[grid-area:sms]">
+      <SmsDemo />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,50 @@
+---
+// One top-level menu (Services, Areas, Resources). Links and the CTA come from site.json "nav" and the data lists.
+// Behavior lives in src/scripts/site.js: hover intent, click to pin open, Escape and focus-out to close.
+// The panel uses the hidden attribute, which Tailwind's preflight always hides.
+import IconArrow from './icons/IconArrow.astro';
+import { url } from '../lib/site';
+import { btn } from '../lib/ui';
+
+interface Props {
+  menu: Record<string, any>;
+  current?: boolean;
+  /** Shared trigger classes from Header.astro. */
+  navTop: string;
+}
+
+const { menu, current = false, navTop } = Astro.props;
+---
+<li class="max-nav:border-b max-nav:border-white/10" data-nav-item>
+  <button class={navTop} type="button" aria-expanded="false" aria-controls={`mega-${menu.id}`} data-current={current ? '' : undefined} data-mega-toggle>
+    {menu.label}
+    <svg class="size-2.5 transition-transform duration-200 group-aria-expanded:rotate-180 max-nav:size-4" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M1.5 3.5L5 7l3.5-3.5"/></svg>
+  </button>
+  <div
+    class="nav:absolute nav:inset-x-0 nav:top-full nav:max-h-[calc(100vh-var(--header-h)-24px)] nav:overflow-y-auto nav:border-y nav:border-t-white/10 nav:border-b-white/25 nav:bg-ink-2"
+    id={`mega-${menu.id}`}
+    data-mega
+    hidden
+  >
+    {/* Phones: groups stacked, links in two columns. Tablets: groups side by side. Desktop: full-width panel. */}
+    <div
+      class="wrap grid gap-x-8 gap-y-6 pt-1 pb-7 max-nav:max-w-none max-nav:px-0 sm:max-nav:grid-cols-[repeat(var(--cols),minmax(0,1fr))] nav:grid-cols-[repeat(var(--cols),minmax(0,1fr))_minmax(220px,260px)] nav:gap-10 nav:pt-9 nav:pb-10"
+      style={`--cols: ${menu.cols}`}
+    >
+      {menu.groups.map((group: any) => (
+        <div>
+          <p class="eyebrow mb-3.5 text-white/60 max-nav:mb-1.5">{group.name}</p>
+          <ul class="list-none max-sm:min-[360px]:columns-2 max-sm:min-[360px]:gap-4 [&_a]:inline-flex [&_a]:min-h-8 [&_a]:items-center [&_a]:text-[14.5px] [&_a]:text-white/85 [&_a]:no-underline [&_a]:decoration-1 [&_a]:underline-offset-4 [&_a:hover]:text-white [&_a:hover]:underline max-nav:[&_a]:min-h-11 max-nav:[&_a]:py-1.5 max-nav:[&_a]:text-base max-nav:[&_a]:leading-snug max-nav:[&_li]:break-inside-avoid">
+            {group.items.map((link: any) => <li><a href={url(link.url)}>{link.label}</a></li>)}
+          </ul>
+        </div>
+      ))}
+      <div class="flex flex-col gap-1 max-nav:col-span-full nav:border-l nav:border-white/10 nav:pl-8">
+        {menu.ctaLabel && <p class="eyebrow mb-3.5 text-white/60 max-nav:hidden">{menu.ctaLabel}</p>}
+        {menu.ctaText && <p class="text-[15px] text-white/75 max-nav:hidden">{menu.ctaText}</p>}
+        <a class={btn('primary', 'md', 'self-start mt-auto max-nav:hidden')} href={url(menu.hub)}>{menu.ctaButton}</a>
+        <a class="inline-flex min-h-11 items-center gap-2 self-start font-semibold text-volt no-underline hover:underline hover:underline-offset-4 nav:hidden" href={url(menu.hub)}>{menu.ctaButton}<IconArrow /></a>
+      </div>
+    </div>
+  </div>
+</li>

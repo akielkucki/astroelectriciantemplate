@@ -1,0 +1,78 @@
+---
+// Sticky header: brand, mega menus (desktop) / drawer (below 1120px), call and request buttons.
+// Open and closed states are data attributes set by src/scripts/site.js (data-open on the nav).
+import MegaMenu from './MegaMenu.astro';
+import IconPhone from './icons/IconPhone.astro';
+import IconBolt from './icons/IconBolt.astro';
+import { site, url } from '../lib/site';
+import { btn } from '../lib/ui';
+
+interface Props {
+  section?: string;
+  isContact?: boolean;
+  requestHref: string;
+}
+
+const { section = '', isContact = false, requestHref } = Astro.props;
+const { business, contact, navMenus } = site;
+
+const navTop =
+  'group inline-flex min-h-11 items-center gap-1.5 rounded-md px-3.5 py-2.5 text-[15px] font-medium tracking-[-0.005em] text-white/90 no-underline transition-colors hover:bg-white/10 hover:text-white aria-expanded:bg-white/10 aria-expanded:text-white nav:aria-[current=page]:shadow-[inset_0_-2px_0_var(--color-volt)] nav:data-current:shadow-[inset_0_-2px_0_var(--color-volt)] max-nav:min-h-16 max-nav:w-full max-nav:justify-between max-nav:rounded-none max-nav:p-0 max-nav:text-[22px] max-nav:font-bold max-nav:tracking-[-0.02em] max-nav:hover:bg-transparent max-nav:aria-expanded:bg-transparent max-nav:aria-expanded:text-volt max-nav:aria-[current=page]:text-volt max-nav:data-current:text-volt sm:max-nav:text-2xl';
+---
+<header class="sticky top-0 z-[100] border-b border-white/10 bg-ink text-white" data-header>
+  <div class="wrap flex min-h-(--header-h) items-center gap-3">
+    <a class="mr-auto flex min-h-11 min-w-0 items-center gap-2.5 text-white no-underline" href={url('')}>
+      <span class="grid size-8 shrink-0 place-items-center rounded-md bg-volt text-ink"><IconBolt class="size-5" /></span>
+      <span class="truncate text-[18px] font-bold tracking-[-0.02em] max-sm:text-base">{business.name}</span>
+      {business.yearFounded && <span class="eyebrow whitespace-nowrap text-[10.5px] text-white/60 max-sm:hidden">Est. {business.yearFounded}</span>}
+    </a>
+
+    {/*
+      Below 1120px the nav is a full-screen panel: fixed from the header's bottom edge (--nav-top, set by site.js)
+      to the bottom of the screen. The links scroll in the middle; Call / Text / Request stay pinned at the bottom.
+    */}
+    <nav
+      class="nav:mr-2 max-nav:fixed max-nav:inset-x-0 max-nav:top-[var(--nav-top,var(--header-h))] max-nav:bottom-0 max-nav:z-[100] max-nav:hidden max-nav:flex-col max-nav:bg-ink max-nav:data-open:flex max-nav:data-open:starting:-translate-y-2 max-nav:data-open:starting:opacity-0 max-nav:transition-[opacity,translate] max-nav:duration-200"
+      id="site-nav"
+      aria-label="Main"
+      data-nav
+    >
+      <div class="max-nav:min-h-0 max-nav:flex-1 max-nav:overflow-y-auto max-nav:overscroll-contain" data-nav-scroll>
+        <ul class="list-none nav:flex nav:gap-0.5 max-nav:wrap max-nav:pt-2 max-nav:pb-8">
+          {navMenus.map((menu: any) => <MegaMenu menu={menu} current={menu.id === section} navTop={navTop} />)}
+          <li class="max-nav:border-b max-nav:border-white/10" data-nav-item>
+            <a class={navTop} href={url('contact/')} aria-current={isContact ? 'page' : undefined}>Contact</a>
+          </li>
+        </ul>
+      </div>
+      <div class="shrink-0 border-t border-white/10 bg-ink-2 pb-[env(safe-area-inset-bottom,0px)] nav:hidden">
+        <div class="wrap grid grid-cols-2 gap-2 py-4 sm:grid-cols-3">
+          <a class:list={[btn('ghostDark'), !contact.smsHref && 'col-span-2 sm:col-span-1']} href={contact.phoneHref}><IconPhone />Call<span class="max-[379px]:hidden">{contact.phoneDisplay}</span></a>
+          {contact.smsHref && <a class={btn('ghostDark')} href={contact.smsHref}>Text us</a>}
+          <a class={btn('primary', 'md', 'col-span-2 sm:col-span-1')} href={requestHref}>Request service</a>
+        </div>
+        <p class="eyebrow wrap -mt-1 pb-4 text-center text-white/50">{site.hours.display}</p>
+      </div>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        class="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-md px-3 text-[15px] font-bold tracking-[-0.01em] text-white no-underline transition-colors hover:bg-white/10 max-sm:border max-sm:border-white/25 max-sm:px-3.5 max-sm:text-sm"
+        href={contact.phoneHref}
+      ><IconPhone /><span class="max-sm:hidden">{contact.phoneDisplay}</span><span class="sm:hidden">Call</span></a>
+      {contact.smsHref && <a class={btn('ghostDark', 'sm', 'max-nav:hidden')} href={contact.smsHref}>Text us</a>}
+      <a class={btn('primary', 'sm', 'max-sm:hidden')} href={requestHref}>Request service</a>
+      <button
+        class="group hidden size-11 place-items-center rounded-md border border-white/25 text-white max-nav:grid"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        data-menu-toggle
+      >
+        <span class="sr-only">Menu</span>
+        <svg class="group-aria-expanded:hidden" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M2 5h16M2 10h16M2 15h16"/></svg>
+        <svg class="hidden group-aria-expanded:block" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M4 4l12 12M16 4L4 16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
